@@ -265,5 +265,8 @@ jobs:
             echo "release $VERSION already exists; delete it before re-running" >&2
             exit 1
           fi
+          # A full release, not a prerelease: GitHub's "latest release" skips
+          # prereleases, and the realm scanners ask for the latest, so a
+          # prerelease-only repo answers "release not found".
           gh release create "$VERSION" --verify-tag --title "w2c2 $VERSION" \
-            --notes-file "$notes" --prerelease release-assets/*
+            --notes-file "$notes" release-assets/*
